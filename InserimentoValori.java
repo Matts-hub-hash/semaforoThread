@@ -3,11 +3,11 @@ import java.util.Scanner;
 public class InserimentoValori implements Runnable {
 
     private final SemaforoBinario semaforo;
-    private final Scanner scanner;
+    private final Scanner in;
 
-    public InserimentoValori(SemaforoBinario semaforo, Scanner scanner) {
+    public InserimentoValori(SemaforoBinario semaforo, Scanner in) {
         this.semaforo = semaforo;
-        this.scanner = scanner;
+        this.in = in;
     }
 
     @Override
@@ -16,10 +16,11 @@ public class InserimentoValori implements Runnable {
         semaforo.lock();
 
         System.out.println(Thread.currentThread().getName() + " inserisci un valore: ");
-        String valore = scanner.nextLine();
+        String valore = in.nextLine();
         System.out.println(Thread.currentThread().getName() + " ha inserito: " + valore);
 
         semaforo.unlock();
 
     }
 }
+
