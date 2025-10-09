@@ -6,7 +6,7 @@ public class SemaforoBinario {
         synchronized (this) {
             while (locked) {
                 try {
-                    this.wait();
+                    wait();
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
@@ -18,8 +18,9 @@ public class SemaforoBinario {
     public void unlock() {
         synchronized (this) {
             locked = false;
-            this.notifyAll();
+            notifyAll();
         }
     }
 
 }
+
